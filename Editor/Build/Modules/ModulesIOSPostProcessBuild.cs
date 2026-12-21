@@ -3,6 +3,7 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Text.RegularExpressions;
 using AffiseAttributionLib.Editor.Config;
 using AffiseAttributionLib.Editor.Utils;
 using UnityEditor;
@@ -20,7 +21,49 @@ namespace AffiseAttributionLib.Editor.Build
         private const string ModulesComment = "### BUILD SETTINGS AFFISE MODULES ###";
         private const string PodTarget = "target 'UnityFramework' do";
         private const string AffiseInternal = "pod 'AffiseInternal'";
+        private const string AffiseSpecsUrl = "https://github.com/affise/affise-podspecs";
+        private const string CocoaPodsCdnUrl = "https://cdn.cocoapods.org";
         private const string KeyNsUserTrackingUsageDescription = "NSUserTrackingUsageDescription";
+
+        private static readonly Regex PodSourcePattern = new(@"^\s*source(?:\s*\(\s*|\s+)['""](?<url>[^'""]+)['""]");
+
+        private static bool IsPodSource(string line, string url)
+        {
+            var match = PodSourcePattern.Match(line);
+            if (!match.Success) return false;
+            var source = match.Groups["url"].Value.TrimEnd('/');
+            return source == url || source == url + ".git";
+        }
+
+        private static bool EnsurePodSources(List<string> lines)
+        {
+            var affise = lines.FindIndex(line => IsPodSource(line, AffiseSpecsUrl));
+            var cdn = lines.FindIndex(line => IsPodSource(line, CocoaPodsCdnUrl));
+            var updated = false;
+
+            if (affise < 0)
+            {
+                affise = cdn >= 0 ? cdn : lines.FindIndex(line => !string.IsNullOrWhiteSpace(line) && !line.TrimStart().StartsWith("#"));
+                if (affise < 0) affise = lines.Count;
+                lines.Insert(affise, $"source '{AffiseSpecsUrl}.git'");
+                updated = true;
+            }
+            else if (cdn >= 0 && affise > cdn)
+            {
+                var line = lines[affise];
+                lines.RemoveAt(affise);
+                lines.Insert(cdn, line);
+                updated = true;
+            }
+
+            if (cdn < 0)
+            {
+                lines.Insert(affise + 1, $"source '{CocoaPodsCdnUrl}/'");
+                updated = true;
+            }
+
+            return updated;
+        }
 
         private static string? LoadAffisePodfile()
         {
@@ -60,7 +103,7 @@ namespace AffiseAttributionLib.Editor.Build
 
             Debug.Log($"Creating project {PodfileName} for Affise");
             File.WriteAllText(filename, podfileContent);
-            Debug.Log($"Open folder {filename} in terminal and run command: pod update");
+            Debug.Log($"Open folder {filename} in terminal and run command: pod install");
         }
 
         private static void AddDependencies(string? podfilePath)
@@ -72,8 +115,8 @@ namespace AffiseAttributionLib.Editor.Build
             var allModulesNames = AffiseEditorConfig.GetAllModulesNames().Item2;
             var iosVersion = ModulesData.GetVersion().Item2;
 
-            var gradleContent = File.ReadAllText(podfilePath);
-            var textLines = gradleContent
+            var podfileContent = File.ReadAllText(podfilePath);
+            var textLines = podfileContent
                 .Replace("\r\n", "\n")
                 .Replace("\r", "\n")
                 .Split(new[] { '\n' });
@@ -127,9 +170,9 @@ namespace AffiseAttributionLib.Editor.Build
                 result.Add(line);
             }
 
-            if (!updated) return;
+            if (!EnsurePodSources(result) && !updated) return;
 
-            File.WriteAllText(podfilePath, string.Join("\n", result) + "\n");
+            File.WriteAllText(podfilePath, string.Join("\n", result));
         }
 
         private static void UpdatePlistDocument(string path)

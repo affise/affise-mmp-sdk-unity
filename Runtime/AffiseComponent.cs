@@ -74,6 +74,8 @@ namespace AffiseAttributionLib
 
         private readonly ISendDataToServerUseCase _sendDataToServerUseCase;
 
+        private readonly InternalEventManager _internalEventManager;
+
         private readonly ICurrentActiveActivityCountProvider _activityCountProvider;
         
         private readonly ISessionManager _sessionManager;
@@ -244,6 +246,10 @@ namespace AffiseAttributionLib
             StoreInternalEventUseCase = new StoreInternalEventUseCaseImpl(
                 executorServiceProvider: new ExecutorServiceProviderImpl(),
                 repository: _internalEventsRepository
+            );
+            _internalEventManager = new InternalEventManager(
+                storeInternalEventUseCase: StoreInternalEventUseCase,
+                sendDataToServerUseCase: _sendDataToServerUseCase
             );
         }
     }

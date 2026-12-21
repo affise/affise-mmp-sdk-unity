@@ -1,0 +1,47 @@
+name: Unity release status
+description: Format the Unity package and module release list
+
+inputs:
+  modules_file:
+    description: Path to AffiseModules.json
+    required: true
+  release_outcome:
+    description: Outcome of the Unitypackage upload step
+    required: true
+
+outputs:
+  icon:
+    description: Release status icon
+    value: ${{ steps.format.outputs.icon }}
+  report:
+    description: Multiline list of release components
+    value: ${{ steps.format.outputs.report }}
+
+runs:
+  using: composite
+  steps:
+    - name: Format release status
+      id: format
+      shell: bash
+      env:
+        MODULES_FILE: ${{ inputs.modules_file }}
+        RELEASE_OUTCOME: ${{ inputs.release_outcome }}
+      run: |
+        if [[ "$RELEASE_OUTCOME" == success ]]; then
+          icon='🟢'
+          status='✅'
+        else
+          icon='🔴'
+          status='❌'
+        fi
+
+        modules=$(jq -er 'map("module-" + (.name | ascii_downcase)) | sort | .[]' "$MODULES_FILE")
+        {
+          printf 'icon=%s\n' "$icon"
+          printf '%s\n' 'report<<UNITY_RELEASE_REPORT'
+          printf '%s attribution-lib\n' "$status"
+          while IFS= read -r module; do
+            printf '%s %s\n' "$status" "$module"
+          done <<< "$modules"
+          printf '%s\n' 'UNITY_RELEASE_REPORT'
+        } >> "$GITHUB_OUTPUT"

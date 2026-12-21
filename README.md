@@ -135,7 +135,7 @@ Add package from git url `https://github.com/affise/affise-mmp-sdk-unity.git`
 
 ### Integrate unitypackage file
 
-Download latest Affise SDK [`attribution-1.7.18.unitypackage`](https://github.com/affise/affise-mmp-sdk-unity/releases/download/1.7.18/attribution-1.7.18.unitypackage)
+Download latest Affise SDK [`attribution-1.7.19.unitypackage`](https://github.com/affise/affise-mmp-sdk-unity/releases/download/1.7.19/attribution-1.7.19.unitypackage)
 from [releases page](https://github.com/affise/affise-mmp-sdk-unity/releases) and drop this file to unity editor
 
 ### Initialize
@@ -294,7 +294,7 @@ All affise modules is updated automatically on build
 Dependencies located in Android project gradle file `build.gradle`
 
 ```gradle
-final affise_version = '1.7.18'
+final affise_version = '1.7.19'
 
 dependencies {
     // ...
@@ -325,36 +325,39 @@ All affise modules is updated automatically on build
 
 | Module         |                                       Version                                        |
 |----------------|:------------------------------------------------------------------------------------:|
-| `AdService`    | [![latest](https://badges.ws/cocoapods/v/AffiseModule)](https://github.com/CocoaPods/Specs/tree/master/Specs/0/3/d/AffiseModule/) |
-| `Advertising`  | [![latest](https://badges.ws/cocoapods/v/AffiseModule)](https://github.com/CocoaPods/Specs/tree/master/Specs/0/3/d/AffiseModule/) |
-| `AppsFlyer`    | [![latest](https://badges.ws/cocoapods/v/AffiseModule)](https://github.com/CocoaPods/Specs/tree/master/Specs/0/3/d/AffiseModule/) |
-| `Google`       | [![latest](https://badges.ws/cocoapods/v/AffiseModule)](https://github.com/CocoaPods/Specs/tree/master/Specs/0/3/d/AffiseModule/) |
-| `Hardware`     | [![latest](https://badges.ws/cocoapods/v/AffiseModule)](https://github.com/CocoaPods/Specs/tree/master/Specs/0/3/d/AffiseModule/) |
-| `Link`         | [![latest](https://badges.ws/cocoapods/v/AffiseModule)](https://github.com/CocoaPods/Specs/tree/master/Specs/0/3/d/AffiseModule/) |
-| `Persistent`   | [![latest](https://badges.ws/cocoapods/v/AffiseModule)](https://github.com/CocoaPods/Specs/tree/master/Specs/0/3/d/AffiseModule/) |
-| `Status`       | [![latest](https://badges.ws/cocoapods/v/AffiseModule)](https://github.com/CocoaPods/Specs/tree/master/Specs/0/3/d/AffiseModule/) |
-| `Subscription` | [![latest](https://badges.ws/cocoapods/v/AffiseModule)](https://github.com/CocoaPods/Specs/tree/master/Specs/0/3/d/AffiseModule/) |
-| `TikTok`       | [![latest](https://badges.ws/cocoapods/v/AffiseModule)](https://github.com/CocoaPods/Specs/tree/master/Specs/0/3/d/AffiseModule/) |
+| `AdService`    | [![Pod version](https://badges.ws/badge/pod-1.7.19-blue)](https://github.com/affise/affise-podspecs/tree/main/AffiseModule) |
+| `Advertising`  | [![Pod version](https://badges.ws/badge/pod-1.7.19-blue)](https://github.com/affise/affise-podspecs/tree/main/AffiseModule) |
+| `AppsFlyer`    | [![Pod version](https://badges.ws/badge/pod-1.7.19-blue)](https://github.com/affise/affise-podspecs/tree/main/AffiseModule) |
+| `Google`       | [![Pod version](https://badges.ws/badge/pod-1.7.19-blue)](https://github.com/affise/affise-podspecs/tree/main/AffiseModule) |
+| `Hardware`     | [![Pod version](https://badges.ws/badge/pod-1.7.19-blue)](https://github.com/affise/affise-podspecs/tree/main/AffiseModule) |
+| `Link`         | [![Pod version](https://badges.ws/badge/pod-1.7.19-blue)](https://github.com/affise/affise-podspecs/tree/main/AffiseModule) |
+| `Persistent`   | [![Pod version](https://badges.ws/badge/pod-1.7.19-blue)](https://github.com/affise/affise-podspecs/tree/main/AffiseModule) |
+| `Status`       | [![Pod version](https://badges.ws/badge/pod-1.7.19-blue)](https://github.com/affise/affise-podspecs/tree/main/AffiseModule) |
+| `Subscription` | [![Pod version](https://badges.ws/badge/pod-1.7.19-blue)](https://github.com/affise/affise-podspecs/tree/main/AffiseModule) |
+| `TikTok`       | [![Pod version](https://badges.ws/badge/pod-1.7.19-blue)](https://github.com/affise/affise-podspecs/tree/main/AffiseModule) |
 
 Dependencies located in XCode project folder `Podfile`
 
 ```rb
+source 'https://github.com/affise/affise-podspecs.git'
+source 'https://cdn.cocoapods.org/'
+
 platform :ios, '12.0'
 
 target 'UnityFramework' do
-  pod 'AffiseInternal', '1.7.18'
+  pod 'AffiseInternal', '1.7.19'
 
   # Affise Modules
-  pod 'AffiseModule/AdService', '1.7.18'
-  pod 'AffiseModule/Advertising', '1.7.18'
-  pod 'AffiseModule/AppsFlyer', '1.7.18'
-  pod 'AffiseModule/Google', '1.7.18'
-  pod 'AffiseModule/Hardware', '1.7.18'
-  pod 'AffiseModule/Link', '1.7.18'
-  pod 'AffiseModule/Persistent', '1.7.18'
-  pod 'AffiseModule/Status', '1.7.18'
-  pod 'AffiseModule/Subscription', '1.7.18'
-  pod 'AffiseModule/TikTok', '1.7.18'
+  pod 'AffiseModule/AdService', '1.7.19'
+  pod 'AffiseModule/Advertising', '1.7.19'
+  pod 'AffiseModule/AppsFlyer', '1.7.19'
+  pod 'AffiseModule/Google', '1.7.19'
+  pod 'AffiseModule/Hardware', '1.7.19'
+  pod 'AffiseModule/Link', '1.7.19'
+  pod 'AffiseModule/Persistent', '1.7.19'
+  pod 'AffiseModule/Status', '1.7.19'
+  pod 'AffiseModule/Subscription', '1.7.19'
+  pod 'AffiseModule/TikTok', '1.7.19'
 end
 
 target 'Unity-iPhone' do
@@ -737,13 +740,16 @@ If Podfile hasn't generated you can create it manually using this [Podfile](Edit
 Podfile:
 
 ```rb
+source 'https://github.com/affise/affise-podspecs.git'
+source 'https://cdn.cocoapods.org/'
+
 platform :ios, '11.0'
 
 target 'UnityFramework' do
-  pod 'AffiseInternal', '1.7.18'
+  pod 'AffiseInternal', '1.7.19'
 
   # Affise Modules
-  # pod 'AffiseModule', `1.7.18`
+  # pod 'AffiseModule', `1.7.19`
 end
 
 target 'Unity-iPhone' do

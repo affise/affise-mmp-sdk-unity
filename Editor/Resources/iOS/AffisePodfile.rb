@@ -1,7 +1,10 @@
+source 'https://github.com/affise/affise-podspecs.git'
+source 'https://cdn.cocoapods.org/'
+
 platform :ios, '12.0'
 
 target 'UnityFramework' do
-   pod 'AffiseInternal', '1.7.18'
+   pod 'AffiseInternal', '1.7.19'
    
 end
 

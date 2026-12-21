@@ -13,6 +13,7 @@ jobs:
 
     steps:
       - name: Checkout
+        id: checkout
         uses: actions/checkout@v6
         with:
           path: Assets/Packages/AffiseAttribution
@@ -46,6 +47,7 @@ jobs:
           prerelease: false
 
       - name: Upload Release Unitypackage 🗳
+        id: upload_release
         uses: actions/upload-release-asset@v1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -55,25 +57,18 @@ jobs:
           asset_name: attribution-${{ steps.version_tag.outputs.VERSION }}.unitypackage
           asset_content_type: application/x-gzip
 
-      - name: Tg Release failed
+      - name: Prepare release report
+        id: release_report
+        if: ${{ !cancelled() && steps.checkout.outcome == 'success' }}
         continue-on-error: true
-        id: tg_failed
-        if: ${{ failure() }}
-        uses: appleboy/telegram-action@master
+        uses: ./Assets/Packages/AffiseAttribution/.github/actions/release-status
         with:
-          to: ${{ secrets.TELEGRAM_TO }}
-          token: ${{ secrets.TELEGRAM_TOKEN }}
-          format: markdown
-          disable_web_page_preview: true
-          message: |
-            🔴 Unity `${{ steps.version_tag.outputs.VERSION }}` release failed
-
-            [Github Action](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})
+          modules_file: Assets/Packages/AffiseAttribution/Editor/Resources/AffiseModules.json
+          release_outcome: ${{ steps.upload_release.outcome }}
 
       - name: Tg Release
         continue-on-error: true
-        id: tg_success
-        if: ${{ success() }}
+        if: ${{ !cancelled() }}
         uses: appleboy/telegram-action@master
         with:
           to: ${{ secrets.TELEGRAM_TO }}
@@ -81,6 +76,8 @@ jobs:
           format: markdown
           disable_web_page_preview: true
           message: |
-            🟢 Unity `${{ steps.version_tag.outputs.VERSION }}` release
+            ${{ steps.release_report.outputs.icon || (steps.upload_release.outcome == 'success' && '🟢' || '🔴') }} Unity `${{ steps.version_tag.outputs.VERSION || github.ref_name }}` release
+
+            ${{ steps.release_report.outputs.report || (steps.upload_release.outcome == 'success' && '✅ attribution-lib' || '❌ attribution-lib') }}
 
             [Changelog](https://github.com/${{ github.repository }}/blob/${{ github.ref_name }}/CHANGELOG.md)
