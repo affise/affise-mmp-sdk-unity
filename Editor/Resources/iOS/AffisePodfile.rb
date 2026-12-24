@@ -4,7 +4,7 @@ source 'https://cdn.cocoapods.org/'
 platform :ios, '12.0'
 
 target 'UnityFramework' do
-   pod 'AffiseInternal', '1.7.19'
+   pod 'AffiseInternal', '1.7.20'
    
 end
 

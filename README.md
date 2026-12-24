@@ -135,7 +135,7 @@ Add package from git url `https://github.com/affise/affise-mmp-sdk-unity.git`
 
 ### Integrate unitypackage file
 
-Download latest Affise SDK [`attribution-1.7.19.unitypackage`](https://github.com/affise/affise-mmp-sdk-unity/releases/download/1.7.19/attribution-1.7.19.unitypackage)
+Download latest Affise SDK [`attribution-1.7.20.unitypackage`](https://github.com/affise/affise-mmp-sdk-unity/releases/download/1.7.20/attribution-1.7.20.unitypackage)
 from [releases page](https://github.com/affise/affise-mmp-sdk-unity/releases) and drop this file to unity editor
 
 ### Initialize
@@ -267,9 +267,28 @@ On `Modules` tab select all required
 
 ![affise_modules](https://github.com/affise/affise-mmp-sdk-unity/blob/assets/affise_modules.png?raw=true)
 
+| Module         | Android | iOS |
+|----------------|:-------:|:---:|
+| `AdService`    | ❌ | ✅ |
+| `Advertising`  | ✅ | ✅ |
+| `AndroidId`    | ✅ | ❌ |
+| `AppsFlyer`    | ✅ | ✅ |
+| `Google`       | ❌ | ✅ |
+| `Hardware`     | ✅ | ✅ |
+| `Huawei`       | ✅ | ❌ |
+| `Link`         | ✅ | ✅ |
+| `Meta`         | ✅ | ❌ |
+| `Network`      | ✅ | ❌ |
+| `Persistent`   | ❌ | ✅ |
+| `Phone`        | ✅ | ❌ |
+| `RuStore`      | ✅ | ❌ |
+| `Status`       | ✅ | ✅ |
+| `Subscription` | ✅ | ✅ |
+| `TikTok`       | ✅ | ✅ |
+
 #### Android
 
-All affise modules is updated automatically on build
+Affise modules and the Google Artifact Registry repository are configured automatically on build.
 
 > [!CAUTION]
 >
@@ -277,24 +296,34 @@ All affise modules is updated automatically on build
 
 | Module         | Version                                                                                                                                                                      |
 |----------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `Advertising`  | [![module-advertising](https://img.shields.io/maven-central/v/com.affise/module-advertising?label=latest)](https://mvnrepository.com/artifact/com.affise/module-advertising) |
-| `AndroidId`    | [![module-androidid](https://img.shields.io/maven-central/v/com.affise/module-androidid?label=latest)](https://mvnrepository.com/artifact/com.affise/module-androidid)       |
-| `AppsFlyer`    | [![module-appsflyer](https://img.shields.io/maven-central/v/com.affise/module-appsflyer?label=latest)](https://mvnrepository.com/artifact/com.affise/module-appsflyer)       |
-| `Hardware`     | [![module-hardware](https://img.shields.io/maven-central/v/com.affise/module-hardware?label=latest)](https://central.sonatype.com/artifact/com.affise/module-hardware) |
-| `Link`         | [![module-link](https://img.shields.io/maven-central/v/com.affise/module-link?label=latest)](https://mvnrepository.com/artifact/com.affise/module-link)                      |
-| `Network`      | [![module-network](https://img.shields.io/maven-central/v/com.affise/module-network?label=latest)](https://mvnrepository.com/artifact/com.affise/module-network)             |
-| `Phone`        | [![module-phone](https://img.shields.io/maven-central/v/com.affise/module-phone?label=latest)](https://mvnrepository.com/artifact/com.affise/module-phone)                   |
-| `Status`       | [![module-status](https://img.shields.io/maven-central/v/com.affise/module-status?label=latest)](https://mvnrepository.com/artifact/com.affise/module-status)                |
-| `Subscription` | [![module-status](https://img.shields.io/maven-central/v/com.affise/module-subscription?label=latest)](https://mvnrepository.com/artifact/com.affise/module-subscription)    |
-| `RuStore`      | [![module-rustore](https://img.shields.io/maven-central/v/com.affise/module-rustore?label=latest)](https://mvnrepository.com/artifact/com.affise/module-rustore)             |
-| `Huawei`       | [![module-huawei](https://img.shields.io/maven-central/v/com.affise/module-huawei?label=latest)](https://mvnrepository.com/artifact/com.affise/module-huawei)                |
-| `Meta`         | [![module-meta](https://img.shields.io/maven-central/v/com.affise/module-meta?label=latest)](https://mvnrepository.com/artifact/com.affise/module-meta)                      |
-| `TikTok`       | [![module-tiktok](https://img.shields.io/maven-central/v/com.affise/module-tiktok?label=latest)](https://mvnrepository.com/artifact/com.affise/module-tiktok)                |
+| `Advertising`  | [![module-advertising v1.7.20](https://badges.ws/badge/aar-v1.7.20-3b82f6)](https://europe-west4-maven.pkg.dev/ma-sdk/sdk/com/affise/module-advertising/1.7.20/module-advertising-1.7.20.aar) |
+| `AndroidId`    | [![module-androidid v1.7.20](https://badges.ws/badge/aar-v1.7.20-3b82f6)](https://europe-west4-maven.pkg.dev/ma-sdk/sdk/com/affise/module-androidid/1.7.20/module-androidid-1.7.20.aar) |
+| `AppsFlyer`    | [![module-appsflyer v1.7.20](https://badges.ws/badge/aar-v1.7.20-3b82f6)](https://europe-west4-maven.pkg.dev/ma-sdk/sdk/com/affise/module-appsflyer/1.7.20/module-appsflyer-1.7.20.aar) |
+| `Hardware`     | [![module-hardware v1.7.20](https://badges.ws/badge/aar-v1.7.20-3b82f6)](https://europe-west4-maven.pkg.dev/ma-sdk/sdk/com/affise/module-hardware/1.7.20/module-hardware-1.7.20.aar) |
+| `Link`         | [![module-link v1.7.20](https://badges.ws/badge/aar-v1.7.20-3b82f6)](https://europe-west4-maven.pkg.dev/ma-sdk/sdk/com/affise/module-link/1.7.20/module-link-1.7.20.aar) |
+| `Network`      | [![module-network v1.7.20](https://badges.ws/badge/aar-v1.7.20-3b82f6)](https://europe-west4-maven.pkg.dev/ma-sdk/sdk/com/affise/module-network/1.7.20/module-network-1.7.20.aar) |
+| `Phone`        | [![module-phone v1.7.20](https://badges.ws/badge/aar-v1.7.20-3b82f6)](https://europe-west4-maven.pkg.dev/ma-sdk/sdk/com/affise/module-phone/1.7.20/module-phone-1.7.20.aar) |
+| `Status`       | [![module-status v1.7.20](https://badges.ws/badge/aar-v1.7.20-3b82f6)](https://europe-west4-maven.pkg.dev/ma-sdk/sdk/com/affise/module-status/1.7.20/module-status-1.7.20.aar) |
+| `Subscription` | [![module-subscription v1.7.20](https://badges.ws/badge/aar-v1.7.20-3b82f6)](https://europe-west4-maven.pkg.dev/ma-sdk/sdk/com/affise/module-subscription/1.7.20/module-subscription-1.7.20.aar) |
+| `RuStore`      | [![module-rustore v1.7.20](https://badges.ws/badge/aar-v1.7.20-3b82f6)](https://europe-west4-maven.pkg.dev/ma-sdk/sdk/com/affise/module-rustore/1.7.20/module-rustore-1.7.20.aar) |
+| `Huawei`       | [![module-huawei v1.7.20](https://badges.ws/badge/aar-v1.7.20-3b82f6)](https://europe-west4-maven.pkg.dev/ma-sdk/sdk/com/affise/module-huawei/1.7.20/module-huawei-1.7.20.aar) |
+| `Meta`         | [![module-meta v1.7.20](https://badges.ws/badge/aar-v1.7.20-3b82f6)](https://europe-west4-maven.pkg.dev/ma-sdk/sdk/com/affise/module-meta/1.7.20/module-meta-1.7.20.aar) |
+| `TikTok`       | [![module-tiktok v1.7.20](https://badges.ws/badge/aar-v1.7.20-3b82f6)](https://europe-west4-maven.pkg.dev/ma-sdk/sdk/com/affise/module-tiktok/1.7.20/module-tiktok-1.7.20.aar) |
+
+> [!CAUTION]
+>
+> 🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥
+>
+> Versions `1.7.20+` are published to `Google Artifact Registry`.
+>
+> Previously published versions remain available on `Maven Central`.
+>
+> 🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥
 
 Dependencies located in Android project gradle file `build.gradle`
 
 ```gradle
-final affise_version = '1.7.19'
+final affise_version = '1.7.20'
 
 dependencies {
     // ...
@@ -325,16 +354,26 @@ All affise modules is updated automatically on build
 
 | Module         |                                       Version                                        |
 |----------------|:------------------------------------------------------------------------------------:|
-| `AdService`    | [![Pod version](https://badges.ws/badge/pod-1.7.19-blue)](https://github.com/affise/affise-podspecs/tree/main/AffiseModule) |
-| `Advertising`  | [![Pod version](https://badges.ws/badge/pod-1.7.19-blue)](https://github.com/affise/affise-podspecs/tree/main/AffiseModule) |
-| `AppsFlyer`    | [![Pod version](https://badges.ws/badge/pod-1.7.19-blue)](https://github.com/affise/affise-podspecs/tree/main/AffiseModule) |
-| `Google`       | [![Pod version](https://badges.ws/badge/pod-1.7.19-blue)](https://github.com/affise/affise-podspecs/tree/main/AffiseModule) |
-| `Hardware`     | [![Pod version](https://badges.ws/badge/pod-1.7.19-blue)](https://github.com/affise/affise-podspecs/tree/main/AffiseModule) |
-| `Link`         | [![Pod version](https://badges.ws/badge/pod-1.7.19-blue)](https://github.com/affise/affise-podspecs/tree/main/AffiseModule) |
-| `Persistent`   | [![Pod version](https://badges.ws/badge/pod-1.7.19-blue)](https://github.com/affise/affise-podspecs/tree/main/AffiseModule) |
-| `Status`       | [![Pod version](https://badges.ws/badge/pod-1.7.19-blue)](https://github.com/affise/affise-podspecs/tree/main/AffiseModule) |
-| `Subscription` | [![Pod version](https://badges.ws/badge/pod-1.7.19-blue)](https://github.com/affise/affise-podspecs/tree/main/AffiseModule) |
-| `TikTok`       | [![Pod version](https://badges.ws/badge/pod-1.7.19-blue)](https://github.com/affise/affise-podspecs/tree/main/AffiseModule) |
+| `AdService`    | [![pod v1.7.20](https://badges.ws/badge/pod-v1.7.20-3b82f6)](https://github.com/affise/affise-podspecs/tree/main/AffiseModule) |
+| `Advertising`  | [![pod v1.7.20](https://badges.ws/badge/pod-v1.7.20-3b82f6)](https://github.com/affise/affise-podspecs/tree/main/AffiseModule) |
+| `AppsFlyer`    | [![pod v1.7.20](https://badges.ws/badge/pod-v1.7.20-3b82f6)](https://github.com/affise/affise-podspecs/tree/main/AffiseModule) |
+| `Google`       | [![pod v1.7.20](https://badges.ws/badge/pod-v1.7.20-3b82f6)](https://github.com/affise/affise-podspecs/tree/main/AffiseModule) |
+| `Hardware`     | [![pod v1.7.20](https://badges.ws/badge/pod-v1.7.20-3b82f6)](https://github.com/affise/affise-podspecs/tree/main/AffiseModule) |
+| `Link`         | [![pod v1.7.20](https://badges.ws/badge/pod-v1.7.20-3b82f6)](https://github.com/affise/affise-podspecs/tree/main/AffiseModule) |
+| `Persistent`   | [![pod v1.7.20](https://badges.ws/badge/pod-v1.7.20-3b82f6)](https://github.com/affise/affise-podspecs/tree/main/AffiseModule) |
+| `Status`       | [![pod v1.7.20](https://badges.ws/badge/pod-v1.7.20-3b82f6)](https://github.com/affise/affise-podspecs/tree/main/AffiseModule) |
+| `Subscription` | [![pod v1.7.20](https://badges.ws/badge/pod-v1.7.20-3b82f6)](https://github.com/affise/affise-podspecs/tree/main/AffiseModule) |
+| `TikTok`       | [![pod v1.7.20](https://badges.ws/badge/pod-v1.7.20-3b82f6)](https://github.com/affise/affise-podspecs/tree/main/AffiseModule) |
+
+> [!CAUTION]
+>
+> 🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥
+>
+> Versions `1.7.19+` are resolved from the [Affise Specs repository](https://github.com/affise/affise-podspecs).
+>
+> Previously published versions remain available through the CocoaPods CDN.
+>
+> 🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥
 
 Dependencies located in XCode project folder `Podfile`
 
@@ -345,19 +384,19 @@ source 'https://cdn.cocoapods.org/'
 platform :ios, '12.0'
 
 target 'UnityFramework' do
-  pod 'AffiseInternal', '1.7.19'
+  pod 'AffiseInternal', '1.7.20'
 
   # Affise Modules
-  pod 'AffiseModule/AdService', '1.7.19'
-  pod 'AffiseModule/Advertising', '1.7.19'
-  pod 'AffiseModule/AppsFlyer', '1.7.19'
-  pod 'AffiseModule/Google', '1.7.19'
-  pod 'AffiseModule/Hardware', '1.7.19'
-  pod 'AffiseModule/Link', '1.7.19'
-  pod 'AffiseModule/Persistent', '1.7.19'
-  pod 'AffiseModule/Status', '1.7.19'
-  pod 'AffiseModule/Subscription', '1.7.19'
-  pod 'AffiseModule/TikTok', '1.7.19'
+  pod 'AffiseModule/AdService', '1.7.20'
+  pod 'AffiseModule/Advertising', '1.7.20'
+  pod 'AffiseModule/AppsFlyer', '1.7.20'
+  pod 'AffiseModule/Google', '1.7.20'
+  pod 'AffiseModule/Hardware', '1.7.20'
+  pod 'AffiseModule/Link', '1.7.20'
+  pod 'AffiseModule/Persistent', '1.7.20'
+  pod 'AffiseModule/Status', '1.7.20'
+  pod 'AffiseModule/Subscription', '1.7.20'
+  pod 'AffiseModule/TikTok', '1.7.20'
 end
 
 target 'Unity-iPhone' do
@@ -746,10 +785,10 @@ source 'https://cdn.cocoapods.org/'
 platform :ios, '11.0'
 
 target 'UnityFramework' do
-  pod 'AffiseInternal', '1.7.19'
+  pod 'AffiseInternal', '1.7.20'
 
   # Affise Modules
-  # pod 'AffiseModule', `1.7.19`
+  # pod 'AffiseModule', `1.7.20`
 end
 
 target 'Unity-iPhone' do

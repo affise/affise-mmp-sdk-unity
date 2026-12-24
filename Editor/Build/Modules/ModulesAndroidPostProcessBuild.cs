@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Text.RegularExpressions;
 using AffiseAttributionLib.Editor.Config;
 using UnityEditor.Android;
 
@@ -10,17 +11,43 @@ namespace AffiseAttributionLib.Editor.Build
     internal class ModulesAndroidPostProcessBuild : IPostGenerateGradleAndroidProject
     {
         private const string GradleFile = "build.gradle";
+        private const string SettingsGradleFile = "settings.gradle";
+        private const string AffiseRepositoryUrl = "https://europe-west4-maven.pkg.dev/ma-sdk/sdk";
         private const string ModulesComment = "//// BUILD SETTINGS AFFISE MODULES ////";
 
         public int callbackOrder => 1;
 
         public void OnPostGenerateGradleAndroidProject(string path)
         {
+            AddRepository(Path.GetFullPath(Path.Combine(path, "..")));
             var gradlePath = GetBuildPath(path, GradleFile);
             AddDependencies(gradlePath);
         }
 
         private string GetBuildPath(string basePath, string path) => Path.Join(basePath, path);
+
+        private static void AddRepository(string projectPath)
+        {
+            var settingsPath = Path.Combine(projectPath, SettingsGradleFile);
+            var settings = File.Exists(settingsPath) ? File.ReadAllText(settingsPath) : string.Empty;
+            if (settings.Contains(AffiseRepositoryUrl)) return;
+
+            var usesSettingsRepositories = Regex.IsMatch(settings, @"(?m)^\s*dependencyResolutionManagement\s*\{");
+            var repositoryPath = usesSettingsRepositories ? settingsPath : Path.Combine(projectPath, GradleFile);
+            if (!usesSettingsRepositories && File.ReadAllText(repositoryPath).Contains(AffiseRepositoryUrl)) return;
+
+            var block = usesSettingsRepositories ? "dependencyResolutionManagement" : "allprojects";
+            File.AppendAllText(repositoryPath, $@"
+{block} {{
+    repositories {{
+        maven {{
+            url = uri(""{AffiseRepositoryUrl}"")
+            content {{ includeGroup(""com.affise"") }}
+        }}
+    }}
+}}
+");
+        }
 
         private void AddDependencies(string gradlePath)
         {

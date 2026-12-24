@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.7.20] - 2026-12-24
+
+### Changed
+
+- Migrate from `Sonatype` to `Google Artifact Registry`
+- Provider `OAID` update
+- Provider `REFERRER` update
+- Update internal ScheduledTimer
+- Update native iOS to [`1.7.20`](https://github.com/affise/affise-mmp-sdk-ios/blob/1.7.20/CHANGELOG.md)
+- Update native Android to [`1.7.20`](https://github.com/affise/affise-mmp-sdk-android/blob/v1.7.20/CHANGELOG.md)
+
 ## [1.7.19] - 2026-12-21
 
 ### Changed
@@ -713,6 +724,7 @@
 - Update native iOS to `1.6.20`
 - Update native Android to `1.6.22`
 
+[1.7.20]: https://github.com/affise/affise-mmp-sdk-unity/compare/1.7.19...1.7.20
 [1.7.19]: https://github.com/affise/affise-mmp-sdk-unity/compare/1.7.18...1.7.19
 [1.7.18]: https://github.com/affise/affise-mmp-sdk-unity/compare/1.7.17...1.7.18
 [1.7.17]: https://github.com/affise/affise-mmp-sdk-unity/compare/1.7.16...1.7.17
